@@ -1,0 +1,73 @@
+﻿@{
+    ViewData["Title"] = "Advanced Calculator";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3>Advanced Calculator</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Number 1</label>
+                            <input type="number" step="any" name="number1" class="form-control" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Number 2</label>
+                            <input type="number" step="any" name="number2" class="form-control" />
+                            <small class="text-muted">Leave blank for single-input operations (√, sin, cos, tan)</small>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label class="form-label">Operation</label>
+                            <select name="operation" class="form-select">
+                                <option value="Add">➕ Add</option>
+                                <option value="Subtract">➖ Subtract</option>
+                                <option value="Multiply">✖ Multiply</option>
+                                <option value="Divide">➗ Divide</option>
+                                <option value="Power">xʸ Power</option>
+                                <option value="Modulus">Modulus</option>
+                                <option value="SquareRoot">√ Square Root</option>
+                                <option value="Sine">sin(x)</option>
+                                <option value="Cosine">cos(x)</option>
+                                <option value="Tangent">tan(x)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-success w-100">Calculate</button>
+                        </div>
+                    </form>
+
+                    @if (ViewBag.Result != null)
+                    {
+                        <div class="alert alert-info mt-3">
+                            <strong>Result:</strong> @ViewBag.Result
+                        </div>
+                    }
+                </div>
+            </div>
+
+            @if (ViewBag.History != null)
+            {
+                <div class="card mt-4 shadow-sm">
+                    <div class="card-header bg-secondary text-white">
+                        <h5>Calculation History</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group">
+                            @foreach (var item in ViewBag.History)
+                            {
+                                <li class="list-group-item">@item</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
